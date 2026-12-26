@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>局域网传书 · VoicePlayer</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <header>
+    <div class="width masthead">
+      <img class="logo" src="logo.svg" alt="">
+      <strong>VoicePlayer</strong>
+      <h1>局域网传书</h1>
+      <span id="device"><i data-icon="Smartphone"></i><span>接收手机</span></span>
+    </div>
+  </header>
+  <main class="width">
+    <input type="file" id="files" multiple hidden>
+    <input type="file" id="folder" multiple webkitdirectory hidden>
+    <input type="file" id="art" accept="image/jpeg,image/png,image/webp" hidden>
+    <p id="message" role="alert" hidden></p>
+
+    <section id="empty">
+      <div class="record" aria-hidden="true"><img src="art/2.webp" alt=""></div>
+      <h2>把书传到手机</h2>
+      <p>拖入文件或文件夹，视频将自动提取音频</p>
+      <div class="tools">
+        <button type="button" class="primary" data-pick="files"><i data-icon="Files"></i>选择文件</button>
+        <button type="button" data-pick="folder"><i data-icon="FolderOpen"></i>选择文件夹</button>
+      </div>
+    </section>
+
+    <section id="preview" hidden>
+      <div class="toolbar">
+        <h2>导入预览</h2>
+        <span id="totals" class="muted"></span>
+        <div class="tools">
+          <button type="button" data-pick="files"><i data-icon="Files"></i>添加文件</button>
+          <button type="button" data-pick="folder"><i data-icon="FolderOpen"></i>添加文件夹</button>
+          <button type="button" id="send" class="primary"><i data-icon="Send"></i>传到手机</button>
+        </div>
+      </div>
+      <div class="grouping">
+        <div role="radiogroup" aria-label="分书方式">
+          <label><input type="radio" name="mode" value="one" checked>合成一本</label>
+          <label><input type="radio" name="mode" value="folder">按文件夹分书</label>
+          <label><input type="radio" name="mode" value="each">每个文件一本</label>
+        </div>
+        <button type="button" id="clear" class="link">清空列表</button>
+      </div>
+      <div class="editor">
+        <nav id="books" aria-label="待导入的书"></nav>
+        <article>
+          <div class="info">
+            <div id="frame">
+              <div id="cover"><img alt="封面预览" draggable="false"></div>
+              <input id="position" type="range" min="0" max="100" step="0.1" value="50" hidden>
+            </div>
+            <div>
+              <label for="title" class="muted">书名</label>
+              <div class="field">
+                <input id="title" type="text" required maxlength="256" autocomplete="off">
+                <label for="title"><i data-icon="Pencil"></i></label>
+              </div>
+              <div class="cover-tools">
+                <span id="detail" class="muted"></span>
+                <button type="button" id="change" class="link"><i data-icon="ImagePlus"></i>换封面</button>
+                <button type="button" id="center" class="link" hidden>恢复居中</button>
+              </div>
+            </div>
+          </div>
+          <h3>章节顺序</h3>
+          <ol id="tracks"></ol>
+        </article>
+      </div>
+    </section>
+    <div id="drop" hidden>松开以添加文件</div>
+    <footer><span>音频与视频在电脑本地处理，仅通过局域网传输</span><a href="LICENSES.txt" target="_blank" rel="noreferrer">开源许可</a></footer>
+  </main>
+
+  <dialog id="progress" aria-labelledby="result">
+    <h2 id="result"></h2>
+    <p id="status" aria-live="polite"></p>
+    <progress max="1" value="0"></progress>
+    <ul id="errors"></ul>
+    <button type="button" id="done" class="primary">完成</button>
+  </dialog>
+</body>
+</html>

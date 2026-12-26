@@ -1,0 +1,35 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'top.minjer.voiceplayer'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'top.minjer.voiceplayer'
+        minSdk 26
+        targetSdk 36
+        versionCode 6
+        versionName "0.1.5"
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildTypes {
+        debug { applicationIdSuffix '.debug' }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.media3:media3-exoplayer:1.9.2'
+    implementation 'androidx.media3:media3-session:1.9.2'
+    implementation 'org.nanohttpd:nanohttpd:2.3.1'
+}
